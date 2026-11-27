@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tienda · CUIDALOS360</title>
+<meta name="description" content="Aparatos sencillos para que tus padres y abuelos estén seguros en casa. Compra sin crear cuenta, paga con tarjeta, Apple Pay o Google Pay, y se lo enviamos a España o Venezuela.">
+<link rel="canonical" href="https://cuidalos360.com/tienda/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="CUIDALOS360">
+<meta property="og:title" content="Tienda CUIDALOS360 · Regala tranquilidad">
+<meta property="og:description" content="Aparatos sencillos para que tus padres y abuelos estén seguros en casa. Compra sin crear cuenta y se lo llevamos a su puerta.">
+<meta property="og:url" content="https://cuidalos360.com/tienda/">
+<meta property="og:image" content="https://cuidalos360.com/img/reloj.jpg">
+<meta property="og:image:alt" content="Un señor mayor sonríe en su balcón con su reloj puesto">
+<link rel="icon" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tienda.css">
+<!--
+  CUIDALOS360 · Tienda web (26-nov-2026). Compra sin cuenta: la página pide el catálogo y el pago al servidor
+  (tiendaWeb_catalogo y tiendaWeb_crearPago) y lleva al comprador a la página de pago de Stripe.
+  · Ningún precio está escrito en esta página: todos vienen del catálogo del servidor.
+  · ?desde=app  → abierta desde la app: sin nada de planes ni suscripciones (Apple y Google).
+  · ?demo=1     → catálogo de PRUEBA local (demo-catalogo.json), con aviso DEMO; no llama al servidor ni cobra.
+    ?demo=cerrada (el pago responde «La tienda abre pronto») · ?demo=caido (el catálogo no responde).
+  · #<id>       → abre esa ficha directamente (así la enlaza la app o un mensaje de WhatsApp).
+-->
+</head>
+<body>
+
+<!-- Aviso de DEMO: sólo aparece con ?demo=… -->
+<div class="demo" id="avisoDemo" role="note" hidden>
+  <div class="wrap">
+    <span><b>DEMO</b> · catálogo de prueba local · aquí no se cobra nada</span>
+    <a href="#" id="alternarApp">Ver como si se abre desde la app</a>
+  </div>
+</div>
+
+<!-- ── Barra de arriba (la de cuidalos360.com) ── -->
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a href="../" class="brand" id="marca"><img src="../img/logo.png" alt="" width="28" height="28">CUIDALOS<b>360</b></a>
+    <ul>
+      <li class="solo-web"><a href="../#como">Cómo funciona</a></li>
+      <li class="solo-web"><a href="../#pilar">PILAR</a></li>
+      <li class="solo-web"><a href="../#precios">Precios</a></li>
+      <li><a href="./" aria-current="page">Tienda</a></li>
+      <li class="solo-web"><a href="../profesionales.html">Profesionales</a></li>
+    </ul>
+    <a class="btn btn-gold" href="#ayuda">Te ayudamos</a>
+  </div>
+</nav>
+
+<!-- Al volver de la página de pago sin pagar -->
+<div class="vuelta" id="avisoVuelta" role="status" hidden>
+  <div class="wrap"><span>Has vuelto sin pagar. <b>No se ha cobrado nada.</b> Puedes intentarlo otra vez cuando quieras.</span><button type="button" id="cerrarVuelta">Entendido</button></div>
+</div>
+
+<main id="contenido">
+<!-- ── Cabecera ── -->
+<header class="hero oscuro">
+  <div class="wrap">
+    <p class="eyebrow">Tienda CUIDALOS360</p>
+    <h1 class="h-xl">Regala <span class="grad-gold">tranquilidad.</span></h1>
+    <p class="lead">Aparatos sencillos para que tus padres y abuelos estén seguros en casa. Compras sin crear cuenta y se lo llevamos a su puerta.</p>
+    <ul class="pills" aria-label="Cómo es comprar aquí">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Sin crear cuenta</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Pago seguro</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Envío a España y Venezuela</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>14 días para devolverlo</li>
+    </ul>
+  </div>
+</header>
+
+<!-- ── Catálogo con «abierta: false»: se ven los productos, pero todavía no se cobra ── -->
+<section class="estado-catalogo wrap" id="avisoCerrada" role="status" hidden>
+  <div class="caja-estado">
+    <h2>La tienda abre muy pronto</h2>
+    <p>Ya puedes ver los productos, sus precios y lo que cuesta el envío. Todavía no podemos cobrar en la web: si quieres algo ya, escríbenos y te ayudamos.</p>
+    <div class="acciones"><a class="btn btn-gold" href="https://wa.me/584241768331?text=Hola%2C%20quiero%20comprar%20en%20la%20tienda" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+  </div>
+</section>
+
+<!-- ── Mientras carga el catálogo, o si no responde ── -->
+<section class="estado-catalogo wrap" id="estadoCatalogo" aria-live="polite">
+  <p class="cargando" id="cargando"><span class="giro" aria-hidden="true"></span>Cargando los productos…</p>
+  <noscript>
+    <div class="caja-estado">
+      <h2>Para comprar hace falta JavaScript</h2>
+      <p>Actívalo en tu navegador o escríbenos y te ayudamos con tu compra.</p>
+      <div class="acciones">
+        <a class="btn btn-gold" href="https://wa.me/584241768331?text=Hola%2C%20quiero%20comprar%20en%20la%20tienda" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn btn-soft" href="mailto:informacion@cuidalos360.com?subject=Tienda">informacion@cuidalos360.com</a>
+      </div>
+    </div>
+  </noscript>
+</section>
+
+<!-- ── Los productos destacados (los dos primeros del catálogo) ── -->
+<section class="wrap estrellas" id="estrellas" aria-label="Destacados" hidden></section>
+
+<!-- ── ¿Qué te preocupa? (para elegir regalo) ── -->
+<section class="sec" id="preocupa" aria-labelledby="t-preocupa" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Te ayudamos a elegir</p>
+      <h2 class="h-l" id="t-preocupa">¿Qué te preocupa de tus padres?</h2>
+      <p class="lead">Toca lo que más te preocupa y te enseñamos lo que sirve para eso.</p>
+    </div>
+    <div class="preocupa" id="preocupaciones"></div>
+  </div>
+</section>
+
+<!-- ── Categorías + productos ── -->
+<div class="zona-catalogo" id="zonaCatalogo" hidden>
+<div class="cats" id="barraCategorias" hidden><div class="wrap" id="categorias" role="group" aria-label="Categorías"></div></div>
+<section class="catalogo" id="catalogo" aria-labelledby="t-catalogo">
+  <div class="wrap">
+    <div class="filtro-activo">
+      <h2 id="t-catalogo" aria-live="polite">Todos los productos</h2>
+      <button type="button" id="quitarFiltro" hidden>Ver todo</button>
+    </div>
+    <div class="rejilla" id="rejilla"></div>
+  </div>
+</section>
+</div>
+
+<!-- ── Regalar a un abuelo ── -->
+<section class="sec regalo oscuro" id="regalar" aria-labelledby="t-regalo">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Regalar a un abuelo</p>
+      <h2 class="h-l" id="t-regalo">Tú lo pagas desde donde estés. A él le llega a casa.</h2>
+      <p class="lead">Vivas en Madrid, en Miami o en Bogotá: eliges el regalo, escribes la dirección de tus padres y nosotros nos encargamos del resto.</p>
+      <ol class="pasos">
+        <li><span class="n" aria-hidden="true">1</span><div><b>Elige el regalo</b><span>El que más le ayude en su día a día.</span></div></li>
+        <li><span class="n" aria-hidden="true">2</span><div><b>Escribe su dirección</b><span>En la página de pago, la de tus padres o tus abuelos, no la tuya.</span></div></li>
+        <li><span class="n" aria-hidden="true">3</span><div><b>Añade unas palabras</b><span>Marca «Es un regalo»: tu nota va dentro y el precio no aparece en el paquete.</span></div></li>
+      </ol>
+      <div class="acciones"><a class="btn btn-gold" href="#catalogo" id="irRegalos">Elegir un regalo</a></div>
+    </div>
+    <figure>
+      <img src="../img/reloj.jpg" alt="Un señor mayor sonríe en su balcón con su reloj puesto" loading="lazy" width="787" height="1400">
+      <figcaption>Si el reloj nota una caída o se pulsa su botón SOS, <b>avisa a la familia al momento</b>, esté donde esté. Necesita cobertura y batería.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ── Comprar es fácil ── -->
+<section class="sec gray" aria-labelledby="t-facil">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Comprar es fácil</p>
+      <h2 class="h-l" id="t-facil">Sin cuentas. Sin contraseñas.</h2>
+    </div>
+    <div class="faciles">
+      <div class="facil"><div class="ico" data-icono="sincuenta"></div><b>Sin crear cuenta</b><span>Sólo tu correo, un teléfono y la dirección de envío. Nada de contraseñas.</span></div>
+      <div class="facil"><div class="ico" data-icono="candado"></div><b>Pago seguro</b><span>Con tarjeta, Apple Pay o Google Pay, en la página segura de Stripe. No vemos ni guardamos tu tarjeta.</span></div>
+      <div class="facil"><div class="ico" data-icono="paquete"></div><b>Envío a su casa</b><span>A España y Venezuela. Ves el precio del envío antes de pagar.</span></div>
+      <div class="facil"><div class="ico" data-icono="devolver"></div><b>14 días para devolverlo</b><span>Si no le sirve, nos escribes y te explicamos cómo devolverlo. <a href="../envios.html" data-legal>Envíos y devoluciones</a>.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Preguntas ── -->
+<section class="sec" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h-l" id="t-faq">Preguntas</h2></div>
+    <div class="faq">
+      <details><summary>¿Tengo que crear una cuenta para comprar?</summary><p>No. En la página de pago sólo te pedimos tu correo (para el pedido y el seguimiento), un teléfono y la dirección donde lo enviamos.</p></details>
+      <details><summary>¿Puedo pagar yo y que llegue a casa de mis padres?</summary><p>Sí. Pagas desde cualquier país y escribes la dirección de ellos. Si marcas «Es un regalo», ponemos tu nota dentro y el precio no aparece en el paquete.</p></details>
+      <details><summary>¿A qué países enviáis?</summary><p>A España (península, Baleares, Canarias, Ceuta y Melilla) y a Venezuela (los 24 estados). Cada producto dice a cuál de los dos se puede enviar. ¿Otro país? Escríbenos y lo miramos.</p></details>
+      <details><summary>¿Cuánto tarda en llegar?</summary><p>Lo preparamos en 1 a 3 días hábiles. El plazo del transporte y el precio del envío los ves en la página de pago, antes de pagar.</p></details>
+      <details><summary>¿Cómo pago?</summary><p>Con tarjeta, Apple Pay o Google Pay, en la página segura de Stripe. Los precios están en dólares estadounidenses (US$); tu banco puede aplicar su cambio de moneda.</p></details>
+      <details><summary>¿Me dais factura?</summary><p>Sí. Escríbenos a <a href="mailto:informacion@cuidalos360.com">informacion@cuidalos360.com</a> con tu nombre o razón social, NIF y dirección, y te la enviamos en un máximo de 5 días hábiles.</p></details>
+      <details><summary>¿Funciona con la app de CUIDALOS360?</summary><p>Cada ficha lo dice. El reloj SOS manda sus avisos (botón SOS, caídas, ubicación) a la familia en la app de CUIDALOS360.</p></details>
+      <details><summary>¿Y si no le gusta o no le sirve?</summary><p>Tienes 14 días desde que lo recibe para devolverlo, sin dar explicaciones. Escríbenos y te explicamos los pasos. Todo está en <a href="../envios.html" data-legal>Envíos y devoluciones</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ── Ayuda ── -->
+<section class="sec ayuda oscuro" id="ayuda" aria-labelledby="t-ayuda">
+  <div class="wrap">
+    <h2 class="h-l" id="t-ayuda">¿Dudas? Te ayudamos.</h2>
+    <p class="lead">Una persona de verdad te contesta y te ayuda a elegir.</p>
+    <div class="wa">
+      <a href="https://wa.me/584241768331?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20la%20tienda" target="_blank" rel="noopener"><span class="ico" data-icono="chat"></span><span><b>WhatsApp</b><small>+58 424 176 8331 · escríbenos y te respondemos</small></span></a>
+      <a href="mailto:informacion@cuidalos360.com?subject=Tienda"><span class="ico" data-icono="correo"></span><span><b>Correo</b><small>informacion@cuidalos360.com</small></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ── Pie (el de cuidalos360.com, más los legales de la tienda) ── -->
+<footer>
+  <div class="wrap">
+    <p>Las personas que aparecen en las imágenes son personajes creados con IA para ilustrar el uso de CUIDALOS360. CUIDALOS360 complementa, pero no sustituye, a los servicios de emergencias de tu país. Las mediciones de salud del reloj son orientativas: no es un dispositivo médico. Precios en dólares estadounidenses (US$), impuestos incluidos; el envío se paga aparte. Vende PESCA DE LA REINA SL (CUIDALOS360), CIF B87594495, Madrid (España).</p>
+    <div class="row">
+      <span>Copyright © 2026 CUIDALOS360. Todos los derechos reservados.</span>
+      <ul aria-label="Información legal y contacto">
+        <li class="solo-web"><a href="../">Inicio</a></li>
+        <li><a href="../envios.html" data-legal>Envíos y devoluciones</a></li>
+        <li class="solo-web"><a href="../reembolsos.html">Reembolsos</a></li>
+        <li class="solo-web"><a href="../terminos.html">Términos</a></li>
+        <li class="solo-web"><a href="../privacidad.html">Privacidad</a></li>
+        <li class="solo-web"><a href="../aviso-legal.html">Aviso legal</a></li>
+        <li><a href="mailto:informacion@cuidalos360.com">informacion@cuidalos360.com</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Ficha del producto ── -->
+<dialog id="fichaDlg" aria-labelledby="fichaTitulo"><div class="hoja" id="fichaHoja"></div></dialog>
+
+<!-- ── Hoja corta (DEMO del pago) ── -->
+<dialog id="hojaDlg" aria-labelledby="hojaTitulo"><div class="hoja hoja-corta" id="hojaCorta"></div></dialog>
+
+<script src="tienda.js" defer></script>
+</body>
+</html>

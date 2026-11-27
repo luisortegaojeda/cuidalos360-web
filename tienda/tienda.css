@@ -1,0 +1,319 @@
+/* CUIDALOS360 · Tienda web (cuidalos360.com/tienda/) · estilos propios.
+   Los mismos colores, letra, botones, barra de arriba y pie que la portada (index.html).
+   Accesibilidad: letra de 15 px o más, botones de 44 px o más, contraste AA (texto 4,5:1; bordes de campos 3:1). */
+:root{
+  --black:#000; --ink:#1d1d1f; --ink-2:#424245; --muted:#6e6e73; --line:#d2d2d7; --campo:#8e8e93;
+  --paper:#fbfbfd; --gray:#f5f5f7; --white:#fff; --panel:#1c1c1e;
+  --navy:#0b2f57; --sky:#2aa3ef; --sky-ink:#0a6fb3; --gold:#f5b800; --gold-2:#ffd34d;
+  --red:#ff3b30; --red-ink:#c4271c; --green:#30d158; --green-ink:#1a7f37;
+  --radius:28px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--paper);color:var(--ink);line-height:1.47;font-size:18px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.bloqueo{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+h1,h2,h3{overflow-wrap:break-word;hyphens:manual}
+:focus-visible{outline:3px solid var(--sky-ink);outline-offset:3px;border-radius:8px}
+.oscuro :focus-visible,.nav :focus-visible{outline-color:var(--gold)}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.eyebrow{font-size:17px;font-weight:600;letter-spacing:.01em}
+.h-xl{font-size:clamp(40px,8vw,88px);line-height:1.04;font-weight:700;letter-spacing:-.035em}
+.h-l{font-size:clamp(30px,5.4vw,56px);line-height:1.08;font-weight:700;letter-spacing:-.03em}
+.lead{font-size:clamp(19px,2.1vw,24px);line-height:1.4;font-weight:500;letter-spacing:-.01em}
+.grad-gold{background:linear-gradient(100deg,#ffe07a 0%,#f5b800 45%,#ff9f0a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pend{background:#fff3c4;color:#5c4600;border-radius:6px;padding:0 4px;font-weight:600}
+
+/* botones (los de cuidalos360.com) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 26px;border-radius:999px;font-size:18px;font-weight:600;line-height:1.2;text-align:center;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:#1d1400;box-shadow:0 8px 30px -8px rgba(245,184,0,.6)}
+.btn-gold:hover{background:var(--gold-2)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000}
+.btn-soft{background:var(--gray);color:var(--ink)}
+.btn-soft:hover{background:#ebebef}
+.btn-glass{background:rgba(255,255,255,.16);color:#fff}
+.btn-glass:hover{background:rgba(255,255,255,.24)}
+.btn[disabled],.btn[aria-disabled="true"]{background:#e8e8ed;color:#48484a;box-shadow:none;cursor:not-allowed}
+.btn .giro{width:20px;height:20px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:giro .8s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+
+/* aviso de DEMO (sólo con ?demo=…) */
+.demo{background:#fff6cc;border-bottom:2px dashed #b38f00;color:#4a3800;font-size:15px}
+.demo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:8px 0}
+.demo b{font-weight:800;letter-spacing:.04em}
+.demo a{text-decoration:underline;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+
+/* barra de arriba (la de cuidalos360.com) */
+.nav{position:sticky;top:0;z-index:50;height:56px;background:rgba(0,0,0,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);color:#f5f5f7}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:100%;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;font-size:16px;white-space:nowrap;min-height:44px;flex:none}
+.brand img{width:28px;height:28px;border-radius:7px}
+.brand b{color:var(--gold)}
+.nav ul{display:flex;gap:22px;list-style:none;font-size:15px;color:#d2d2d7;min-width:0}
+.nav ul a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+.nav ul a:hover,.nav ul a[aria-current]{color:#fff}
+.nav ul a[aria-current]{font-weight:600}
+.nav .btn{min-height:44px;padding:0 18px;font-size:16px;white-space:nowrap;flex:none}
+@media (max-width:900px){.nav ul{display:none}}
+
+/* cabecera (oscura, como la portada: así el dorado se lee bien) */
+.hero{background:#000;color:#f5f5f7;padding:clamp(44px,8vw,96px) 0 clamp(36px,5vw,64px);text-align:center}
+.hero .eyebrow{color:var(--gold);margin-bottom:14px}
+.hero .lead{color:#a1a1a6;max-width:720px;margin:20px auto 0}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px;list-style:none}
+.pills li{display:flex;align-items:center;gap:8px;background:var(--panel);color:#f5f5f7;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:500}
+.pills svg{width:18px;height:18px;color:var(--green);flex:none}
+
+/* aviso al volver del pago sin pagar */
+.vuelta{background:#e8f4fd;color:var(--ink);border-bottom:1px solid #b9dcf5}
+.vuelta .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 0;font-size:17px}
+.vuelta button{margin-left:auto;font-weight:600;color:var(--sky-ink);min-height:44px;padding:0 8px}
+
+/* estado de carga y errores del catálogo */
+.estado-catalogo{padding:clamp(36px,6vw,64px) 0}
+.estado-catalogo .caja-estado{max-width:640px;margin:0 auto;text-align:center;background:#fff;border-radius:24px;padding:32px 24px;box-shadow:0 0 0 1px rgba(0,0,0,.08) inset}
+.caja-estado h2{font-size:clamp(24px,3vw,30px);font-weight:700;letter-spacing:-.02em}
+.caja-estado p{font-size:18px;color:var(--ink-2);margin-top:10px}
+.caja-estado .acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.cargando{display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px;color:var(--ink-2)}
+.cargando .giro{width:24px;height:24px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--sky-ink);animation:giro .8s linear infinite}
+
+/* los productos destacados */
+.estrellas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.estrellas.una{grid-template-columns:minmax(0,1fr)}
+.estrella{position:relative;border-radius:var(--radius);overflow:hidden;min-height:560px;display:flex;flex-direction:column;text-align:center;padding:44px 24px 0;cursor:pointer;transition:transform .5s var(--ease),box-shadow .5s;min-width:0}
+.estrella:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.estrella.oscura{background:#000;color:#f5f5f7}
+.estrella.clara{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line) inset}
+.estrella .eyebrow{color:var(--gold)}
+.estrella.clara .eyebrow{color:var(--sky-ink)}
+.estrella h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:700;letter-spacing:-.02em;margin-top:8px}
+.estrella p{font-size:19px;margin-top:10px;color:#a1a1a6}
+.estrella.clara p{color:var(--ink-2)}
+.estrella .acciones{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+.estrella .precio{font-size:18px;margin-top:14px;font-weight:600}
+.estrella.oscura .precio{color:#f5f5f7}
+.estrella.clara .precio{color:var(--ink)}
+.estrella .foto{margin-top:auto;padding-top:26px;display:flex;justify-content:center;align-items:flex-end}
+.estrella.oscura .foto img{width:100%;max-width:520px;border-radius:22px 22px 0 0}
+.estrella.clara .foto img{width:min(360px,90%);margin-bottom:24px}
+.estrella .sinfoto{height:220px;border-radius:22px 22px 0 0}
+@media (max-width:860px){.estrellas{grid-template-columns:minmax(0,1fr)}.estrella{min-height:0;padding:36px 18px 0}}
+
+/* «¿Qué te preocupa?» */
+.sec{padding:clamp(56px,9vw,110px) 0}
+.sec-head{max-width:820px;margin:0 auto clamp(28px,5vw,48px);text-align:center}
+.sec-head .eyebrow{color:var(--sky-ink);margin-bottom:10px}
+.sec-head .lead{color:var(--muted);margin-top:14px}
+.gray{background:var(--gray)}
+.preocupa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.preocupa button{display:flex;align-items:center;gap:16px;text-align:left;min-height:84px;padding:16px 20px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--line) inset;font-size:19px;font-weight:600;transition:box-shadow .25s,transform .25s var(--ease)}
+.preocupa button:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--sky-ink) inset}
+.preocupa button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--sky-ink) inset;background:#eef7fe}
+.preocupa .ico{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;color:var(--tinta);background:var(--fondo)}
+.preocupa .ico .i{width:28px;height:28px}
+.preocupa small{display:block;font-size:16px;font-weight:500;color:var(--muted)}
+@media (max-width:860px){.preocupa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.preocupa{grid-template-columns:minmax(0,1fr)}}
+
+/* categorías (pegadas debajo de la barra) */
+.cats{position:sticky;top:56px;z-index:40;background:rgba(251,251,253,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+.cats .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.cats .wrap::-webkit-scrollbar{display:none}
+.cats button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;font-size:16px;font-weight:600;background:#fff;box-shadow:0 0 0 1px var(--campo) inset;white-space:nowrap}
+.cats button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+
+/* rejilla de productos */
+#catalogo{scroll-margin-top:120px}
+.catalogo{padding:clamp(28px,4vw,44px) 0 clamp(56px,9vw,110px)}
+.filtro-activo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.filtro-activo h2{font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-.02em}
+.filtro-activo button{font-size:17px;font-weight:600;color:var(--sky-ink);min-height:44px;padding:0 6px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:20px}
+.tarjeta{display:flex;flex-direction:column;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08) inset;text-align:left;transition:transform .4s var(--ease),box-shadow .4s;min-width:0}
+.tarjeta:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(0,0,0,.08) inset,0 24px 50px -28px rgba(0,0,0,.35)}
+.tarjeta .media{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;overflow:hidden;position:relative}
+.tarjeta .media img{width:100%;height:100%;object-fit:contain;padding:14px}
+.sinfoto{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(160deg,#f5f5f7,#e9e9ee)}
+.sinfoto .i{width:72px;height:72px;color:#8e8e93;stroke-width:1.4}
+.tarjeta .cuerpo{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.tarjeta .cat{font-size:15px;font-weight:600;color:var(--muted)}
+.tarjeta h3{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.01em;margin-top:4px}
+.tarjeta h3 a{display:inline-flex;align-items:center;min-height:44px}
+.tarjeta h3 a:hover{text-decoration:underline}
+.tarjeta p{font-size:17px;color:var(--ink-2);margin-top:8px}
+.tarjeta .pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:18px}
+.tarjeta .pie b{font-size:22px;font-weight:700}
+.tarjeta .pie small{display:block;font-size:15px;color:var(--muted);font-weight:500}
+.tarjeta .pie .btn{min-height:48px;padding:0 22px;font-size:17px}
+.vacio{text-align:center;padding:40px 16px;color:var(--muted);font-size:19px}
+
+/* regalar a un abuelo */
+.regalo{background:#000;color:#f5f5f7;overflow:hidden}
+.regalo .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
+.regalo .wrap>*{min-width:0}
+.regalo .eyebrow{color:var(--gold);margin-bottom:12px}
+.regalo .lead{color:#a1a1a6;margin-top:16px}
+.pasos{list-style:none;margin-top:30px;display:grid;gap:14px}
+.pasos li{display:flex;gap:16px;align-items:flex-start;background:var(--panel);border-radius:20px;padding:18px 20px}
+.pasos .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#1d1400;font-weight:800;display:grid;place-items:center;font-size:19px}
+.pasos b{display:block;font-size:19px}
+.pasos span{color:#a1a1a6;font-size:17px}
+.regalo .acciones{margin-top:26px}
+.regalo figure{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;background:#111}
+.regalo figure img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.regalo figcaption{position:absolute;left:16px;right:16px;bottom:16px;padding:14px 16px;border-radius:18px;background:rgba(20,20,22,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:16px;line-height:1.4}
+.regalo figcaption b{color:var(--gold)}
+@media (max-width:860px){.regalo .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* comprar es fácil */
+.faciles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.facil{background:#fff;border-radius:24px;padding:26px 22px;box-shadow:0 0 0 1px rgba(0,0,0,.06) inset}
+.facil .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#eef7fe;color:var(--sky-ink)}
+.facil .ico .i{width:26px;height:26px}
+.facil b{display:block;font-size:20px;margin-top:12px;letter-spacing:-.01em}
+.facil span{display:block;color:var(--ink-2);font-size:17px;margin-top:6px}
+.facil a{color:var(--sky-ink);font-weight:600;text-decoration:underline}
+@media (max-width:960px){.faciles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.faciles{grid-template-columns:minmax(0,1fr)}}
+
+/* preguntas */
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:14px 0;font-size:20px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:28px;font-weight:300;color:var(--muted);transition:transform .3s var(--ease);flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--ink-2);font-size:18px}
+.faq details a{color:var(--sky-ink);font-weight:600;text-decoration:underline}
+
+/* ayuda */
+.ayuda{background:#000;color:#f5f5f7;text-align:center}
+.ayuda .lead{color:#a1a1a6;margin-top:14px}
+.wa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px;margin:36px auto 0}
+.wa a{display:flex;align-items:center;gap:16px;text-align:left;padding:20px 22px;border-radius:22px;background:var(--panel);transition:background .3s,transform .3s var(--ease);min-width:0}
+.wa a:hover{background:#2c2c2e;transform:translateY(-3px)}
+.wa .ico{flex:none;color:var(--gold)}
+.wa .ico .i{width:34px;height:34px}
+.wa b{display:block;font-size:19px}
+.wa small{color:#a1a1a6;font-size:16px;overflow-wrap:anywhere}
+@media (max-width:640px){.wa{grid-template-columns:minmax(0,1fr)}}
+
+/* pie (el de cuidalos360.com, más los legales de la tienda) */
+footer{background:var(--gray);color:var(--muted);font-size:15px;padding:30px 0 40px}
+footer .wrap{display:grid;gap:14px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;border-top:1px solid var(--line);padding-top:12px}
+footer ul{display:flex;flex-wrap:wrap;gap:0 18px;list-style:none}
+footer ul a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+footer ul a:hover{color:var(--ink)}
+
+/* ficha del producto y hojas (diálogos) */
+dialog{border:0;padding:0;margin:auto;background:transparent;color:var(--ink);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hoja{background:#fff;border-radius:28px;width:min(1000px,calc(100vw - 40px));max-height:calc(100dvh - 40px);overflow:auto;position:relative;overscroll-behavior:contain}
+/* barra de arriba de la ficha: pegada y con fondo, así el botón de cerrar nunca tapa un precio
+   (y sin float: un float estrecharía toda la ficha en el móvil) */
+.barra-hoja{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:10px 12px 6px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.cerrar{width:48px;height:48px;flex:none;border-radius:50%;background:#e8e8ed;font-size:30px;line-height:1;display:grid;place-items:center;color:var(--ink)}
+.cerrar:hover{background:#dcdce1}
+.ficha{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:0 clamp(20px,3vw,36px) clamp(20px,3vw,36px)}
+.galeria{align-self:start;position:sticky;top:72px}
+.galeria .grande{border-radius:22px;overflow:hidden;background:#fff;aspect-ratio:1/1;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(0,0,0,.06) inset}
+.galeria .grande img{width:100%;height:100%;object-fit:contain}
+.galeria .grande .sinfoto .i{width:120px;height:120px}
+.miniaturas{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.miniaturas button{width:72px;height:72px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line) inset}
+.miniaturas button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--sky-ink) inset}
+.miniaturas img{width:100%;height:100%;object-fit:cover}
+.ilustrativa{font-size:15px;color:var(--muted);margin-top:8px}
+.info .cat{font-size:15px;font-weight:600;color:var(--sky-ink)}
+.info h2{font-size:clamp(26px,3.4vw,38px);line-height:1.12;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.info .resumen{font-size:19px;color:var(--ink-2);margin-top:12px}
+.info .grande-precio{font-size:34px;font-weight:700;letter-spacing:-.02em;margin-top:18px}
+.info .nota{font-size:16px;color:var(--muted)}
+.caja{background:var(--gray);border-radius:20px;padding:18px;margin-top:20px}
+.caja h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.caja label,.caja .etiqueta{display:block;font-size:16px;font-weight:600;color:var(--ink-2);margin:12px 0 6px}
+.caja select{width:100%;min-height:52px;border-radius:14px;border:1px solid var(--campo);background:#fff;padding:0 40px 0 14px;font-size:18px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23424245' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.caja .fila{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px}
+@media (max-width:400px){.caja .fila{grid-template-columns:minmax(0,1fr)}}
+.cuenta{display:grid;gap:8px;margin-top:16px;font-size:17px}
+.cuenta div{display:flex;justify-content:space-between;gap:12px}
+.cuenta div>span:first-child{flex:1;min-width:0}
+.cuenta div>span:last-child{text-align:right;flex:none;max-width:42%}
+.cuenta .total{font-weight:700;font-size:20px;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
+.cuenta small{display:block;color:var(--muted);font-size:15px;font-weight:500}
+.aviso-pais{margin-top:14px;font-size:17px;color:var(--ink-2);background:#fff;border-radius:14px;padding:12px 14px}
+.aviso-pais a{color:var(--sky-ink);font-weight:600;text-decoration:underline}
+.interruptor{display:flex!important;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;font-size:18px!important;font-weight:600;color:var(--ink)!important;margin:0!important;min-height:44px}
+.interruptor input{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:999px;background:#767680;position:relative;flex:none;cursor:pointer;transition:background .25s}
+.interruptor input::after{content:"";position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .25s var(--ease)}
+.interruptor input:checked{background:var(--green-ink)}
+.interruptor input:checked::after{transform:translateX(20px)}
+.interruptor .con-ico{display:inline-flex;align-items:center;gap:10px}
+.interruptor .con-ico .i{color:var(--red-ink)}
+.caja textarea{width:100%;min-height:96px;border-radius:14px;border:1px solid var(--campo);padding:12px 14px;font-size:18px;resize:vertical;background:#fff}
+.caja .ayudita{font-size:15px;color:var(--ink-2);margin-top:6px}
+.caja .contador{font-size:15px;color:var(--muted);text-align:right;margin-top:4px}
+.comprar{width:100%;margin-top:18px;min-height:58px;font-size:19px}
+.porque{font-size:15px;color:var(--ink-2);text-align:center;margin-top:10px}
+.porque a{color:var(--sky-ink);text-decoration:underline}
+.error-pago{margin-top:14px;border-radius:16px;padding:14px 16px;font-size:17px;background:#fff4f2;color:#7a1610;box-shadow:0 0 0 1px #f3c5bf inset}
+.error-pago.pronto{background:#fff8e0;color:#4a3800;box-shadow:0 0 0 1px #edd27a inset}
+.error-pago b{display:block;font-size:18px;margin-bottom:4px}
+.error-pago a{font-weight:600;text-decoration:underline}
+.detalles{padding:0 clamp(20px,3vw,36px) clamp(24px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.detalles section{background:var(--gray);border-radius:20px;padding:20px}
+.detalles h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.detalles h3:not(:first-child){margin-top:18px}
+.detalles dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:16px}
+.detalles dt{color:var(--muted);font-weight:600}
+.detalles ul{padding-left:20px;font-size:16px;display:grid;gap:6px}
+.detalles p{font-size:16px}
+.detalles a{color:var(--sky-ink);font-weight:600;text-decoration:underline}
+@media (max-width:860px){
+  dialog#fichaDlg{margin:0;width:100%;height:100%}
+  #fichaDlg .hoja{width:100%;max-height:100dvh;height:100dvh;border-radius:0}
+  .ficha,.detalles{grid-template-columns:minmax(0,1fr)}
+  .galeria{position:static}
+  .galeria .grande{aspect-ratio:4/3}
+  .detalles dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .detalles dd{margin-bottom:8px}
+}
+.hoja-corta{width:min(540px,calc(100vw - 32px));padding:28px 24px 24px}
+.hoja-corta h2{font-size:26px;font-weight:700;letter-spacing:-.02em;padding-right:48px;margin-top:6px}
+.hoja-corta .cerrar{position:absolute;top:12px;right:12px}
+.hoja-corta p{font-size:17px;color:var(--ink-2);margin-top:10px}
+.hoja-corta ol{margin:14px 0 0 22px;display:grid;gap:8px;font-size:17px}
+.hoja-corta pre{margin-top:12px;background:var(--gray);border-radius:12px;padding:12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sello{display:inline-block;margin-top:14px;font-size:15px;font-weight:700;background:#fff6cc;color:#4a3800;border:1px dashed #b38f00;border-radius:999px;padding:6px 12px}
+
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* gracias.html */
+.gracias{background:#000;color:#f5f5f7;min-height:calc(100svh - 56px);padding:clamp(44px,8vw,96px) 0}
+.gracias .narrow{width:min(760px,100% - 32px);margin-inline:auto}
+.gracias .ok{width:72px;height:72px;border-radius:50%;background:var(--green-ink);display:grid;place-items:center;margin:0 auto 22px}
+.gracias .ok svg{width:38px;height:38px;color:#fff}
+.gracias h1{text-align:center}
+.gracias .lead{color:#a1a1a6;text-align:center;margin:18px auto 0;max-width:620px}
+.gracias h2{font-size:clamp(24px,3vw,30px);font-weight:700;letter-spacing:-.02em;margin:44px 0 16px}
+.gracias .pasos li{align-items:flex-start}
+.gracias .pasos a,.gracias p a{color:var(--gold);text-decoration:underline;font-weight:600}
+.gracias .nota-correo{margin-top:18px;color:#a1a1a6;font-size:17px}
+.gracias .acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+
+/* abierta desde la app: nada de planes ni suscripciones */
+body.desde-app .solo-web{display:none!important}
+.solo-app{display:none!important}
+body.desde-app .solo-app{display:revert!important}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

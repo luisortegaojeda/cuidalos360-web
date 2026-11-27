@@ -1,0 +1,456 @@
+{
+ "_demo": "DEMO · catálogo de PRUEBA para ver la tienda sin servidor (tienda/?demo=1). Misma forma que la respuesta de tiendaWeb_catalogo (functions/src/tienda_web_logic.ts · catalogoPublico, rama feat/tienda-web-funciones-20261126). Nombres, textos, precios y fotos: los del catálogo de la app (docs/tienda_catalogo/catalogo_semilla_v1.json, e03 y p01). Envíos: la tabla del servidor (docs/tienda_envios/store_shipping_v1.json). La página también acepta la forma corta del encargo ({ descripcion, paises, regiones }). Las fotos pueden ser una URL o { url, alt, ilustrativa }.",
+ "abierta": true,
+ "moneda": "usd",
+ "version": 1,
+ "productos": [
+  {
+   "id": "e03",
+   "nombre": "Reloj SOS para Adultos Mayores",
+   "categoria": "emergencias",
+   "resumen": "Reloj 4G pensado para personas mayores: botón SOS, detección de caídas, llamada de voz y localización. Se conecta con CUIDALOS360 para avisar al momento a la familia y al equipo de cuidado.",
+   "caracteristicas": [
+    {
+     "etiqueta": "Pantalla",
+     "valor": "1,83\" curva de alta definición, con altavoz potente"
+    },
+    {
+     "etiqueta": "Conectividad",
+     "valor": "4G (también 2G y 3G)"
+    },
+    {
+     "etiqueta": "Localización",
+     "valor": "GPS, Beidou, WiFi y red móvil"
+    },
+    {
+     "etiqueta": "Batería",
+     "valor": "800 mAh · de 3 a 4 días según el uso"
+    },
+    {
+     "etiqueta": "Resistencia",
+     "valor": "IP67: aguanta lluvia y salpicaduras"
+    },
+    {
+     "etiqueta": "Con CUIDALOS360",
+     "valor": "Botón SOS, detección de caídas, llamada de voz en los dos sentidos, ubicación, recorrido y pasos"
+    },
+    {
+     "etiqueta": "Salud (orientativo)",
+     "valor": "Frecuencia cardíaca, oxígeno en sangre y temperatura"
+    },
+    {
+     "etiqueta": "Colores",
+     "valor": "Negro y rojo (consulta disponibilidad)"
+    },
+    {
+     "etiqueta": "Peso y caja",
+     "valor": "Unos 200 g con su caja · 17 × 8 × 6 cm"
+    }
+   ],
+   "incluye": [],
+   "avisos": [
+    "Las mediciones de salud son orientativas: el reloj no es un dispositivo médico.",
+    "Funciona con una tarjeta SIM con datos móviles."
+   ],
+   "fotos": [
+    "demo/reloj_pantalla.jpg",
+    "demo/reloj_muneca_tarjeta.jpg"
+   ],
+   "precioCentimos": 9899,
+   "moneda": "usd",
+   "destacado": true,
+   "orden": 170,
+   "destinos": [
+    {
+     "pais": "ES",
+     "nombrePais": "España",
+     "regiones": [
+      {
+       "id": "peninsula",
+       "nombre": "Península",
+       "envioCentimos": 1700
+      },
+      {
+       "id": "baleares",
+       "nombre": "Islas Baleares",
+       "envioCentimos": 1800
+      },
+      {
+       "id": "canarias",
+       "nombre": "Islas Canarias",
+       "envioCentimos": 2500
+      },
+      {
+       "id": "ceuta_melilla",
+       "nombre": "Ceuta y Melilla",
+       "envioCentimos": 1800
+      }
+     ],
+     "envioCentimos": null,
+     "envioNombre": "Envío Correos (2-5 días hábiles)",
+     "plazo": {
+      "min": 2,
+      "max": 5
+     }
+    },
+    {
+     "pais": "VE",
+     "nombrePais": "Venezuela",
+     "regiones": [
+      {
+       "id": "amazonas",
+       "nombre": "Amazonas",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "anzoategui",
+       "nombre": "Anzoátegui",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "apure",
+       "nombre": "Apure",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "aragua",
+       "nombre": "Aragua",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "barinas",
+       "nombre": "Barinas",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "bolivar",
+       "nombre": "Bolívar",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "carabobo",
+       "nombre": "Carabobo",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "cojedes",
+       "nombre": "Cojedes",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "delta_amacuro",
+       "nombre": "Delta Amacuro",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "distrito_capital",
+       "nombre": "Distrito Capital",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "falcon",
+       "nombre": "Falcón",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "guarico",
+       "nombre": "Guárico",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "la_guaira",
+       "nombre": "La Guaira",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "lara",
+       "nombre": "Lara",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "merida",
+       "nombre": "Mérida",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "miranda",
+       "nombre": "Miranda",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "monagas",
+       "nombre": "Monagas",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "nueva_esparta",
+       "nombre": "Nueva Esparta",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "portuguesa",
+       "nombre": "Portuguesa",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "sucre",
+       "nombre": "Sucre",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "tachira",
+       "nombre": "Táchira",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "trujillo",
+       "nombre": "Trujillo",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "yaracuy",
+       "nombre": "Yaracuy",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "zulia",
+       "nombre": "Zulia",
+       "envioCentimos": 1500
+      }
+     ],
+     "envioCentimos": null,
+     "envioNombre": "Envío Zoom (2-5 días hábiles)",
+     "plazo": {
+      "min": 2,
+      "max": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "p01",
+   "nombre": "Pastillero WiFi 28 Dosis",
+   "categoria": "pastilleros",
+   "resumen": "Pastillero automático con alarma para 28 tomas. Suena a la hora de cada toma y, conectado por WiFi, registra las tomas y avisa a la familia si una no se toma.",
+   "caracteristicas": [
+    {
+     "etiqueta": "Capacidad",
+     "valor": "28 compartimentos extraíbles"
+    },
+    {
+     "etiqueta": "Tomas al día",
+     "valor": "De 1 a 6, con su anillo de dosis (28, 14, 9, 7, 5 o 4 días)"
+    },
+    {
+     "etiqueta": "Pantalla",
+     "valor": "LCD con hora y alarma"
+    },
+    {
+     "etiqueta": "Manejo",
+     "valor": "3 botones: hora, alarma, volumen, tono y formato 12/24 h"
+    },
+    {
+     "etiqueta": "Toma",
+     "valor": "A la hora suena la alarma y la dosis sale por la abertura al pulsar PRESS"
+    },
+    {
+     "etiqueta": "Seguridad",
+     "valor": "Tapa con cerradura y llave; anillo con tapa contra la humedad"
+    },
+    {
+     "etiqueta": "Conectividad",
+     "valor": "WiFi 2,4 GHz y app: registro de tomas y aviso al familiar"
+    },
+    {
+     "etiqueta": "Peso y caja",
+     "valor": "Unos 450 g con su caja · 25 × 25 × 8 cm"
+    }
+   ],
+   "incluye": [
+    "6 anillos de dosis",
+    "Llave de la tapa"
+   ],
+   "avisos": [
+    "No sustituye el control del tratamiento por parte del médico."
+   ],
+   "fotos": [
+    "demo/m126a_01_frente.jpg",
+    {
+     "url": "../img/pastillero.jpg",
+     "alt": "Una señora mayor usa el pastillero junto a su cuidadora",
+     "ilustrativa": true
+    }
+   ],
+   "precioCentimos": 7500,
+   "moneda": "usd",
+   "destacado": true,
+   "orden": 200,
+   "destinos": [
+    {
+     "pais": "ES",
+     "nombrePais": "España",
+     "regiones": [
+      {
+       "id": "peninsula",
+       "nombre": "Península",
+       "envioCentimos": 1700
+      },
+      {
+       "id": "baleares",
+       "nombre": "Islas Baleares",
+       "envioCentimos": 1800
+      },
+      {
+       "id": "canarias",
+       "nombre": "Islas Canarias",
+       "envioCentimos": 2500
+      },
+      {
+       "id": "ceuta_melilla",
+       "nombre": "Ceuta y Melilla",
+       "envioCentimos": 1800
+      }
+     ],
+     "envioCentimos": null,
+     "envioNombre": "Envío Correos (2-5 días hábiles)",
+     "plazo": {
+      "min": 2,
+      "max": 5
+     }
+    },
+    {
+     "pais": "VE",
+     "nombrePais": "Venezuela",
+     "regiones": [
+      {
+       "id": "amazonas",
+       "nombre": "Amazonas",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "anzoategui",
+       "nombre": "Anzoátegui",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "apure",
+       "nombre": "Apure",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "aragua",
+       "nombre": "Aragua",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "barinas",
+       "nombre": "Barinas",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "bolivar",
+       "nombre": "Bolívar",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "carabobo",
+       "nombre": "Carabobo",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "cojedes",
+       "nombre": "Cojedes",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "delta_amacuro",
+       "nombre": "Delta Amacuro",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "distrito_capital",
+       "nombre": "Distrito Capital",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "falcon",
+       "nombre": "Falcón",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "guarico",
+       "nombre": "Guárico",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "la_guaira",
+       "nombre": "La Guaira",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "lara",
+       "nombre": "Lara",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "merida",
+       "nombre": "Mérida",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "miranda",
+       "nombre": "Miranda",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "monagas",
+       "nombre": "Monagas",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "nueva_esparta",
+       "nombre": "Nueva Esparta",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "portuguesa",
+       "nombre": "Portuguesa",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "sucre",
+       "nombre": "Sucre",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "tachira",
+       "nombre": "Táchira",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "trujillo",
+       "nombre": "Trujillo",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "yaracuy",
+       "nombre": "Yaracuy",
+       "envioCentimos": 1500
+      },
+      {
+       "id": "zulia",
+       "nombre": "Zulia",
+       "envioCentimos": 1500
+      }
+     ],
+     "envioCentimos": null,
+     "envioNombre": "Envío Zoom (2-5 días hábiles)",
+     "plazo": {
+      "min": 2,
+      "max": 5
+     }
+    }
+   ]
+  }
+ ]
+}

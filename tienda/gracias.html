@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gracias por tu compra · CUIDALOS360</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tienda.css">
+<!-- Vuelta de Stripe después de pagar (success_url fija en el servidor: https://cuidalos360.com/tienda/gracias.html).
+     No lee ni enseña nada de la URL (ni el id de la sesión de pago). Si la compra empezó en la app (?desde=app o la
+     marca de esta pestaña), no enseña nada de planes. -->
+</head>
+<body>
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a href="../" class="brand" id="marca"><img src="../img/logo.png" alt="" width="28" height="28">CUIDALOS<b>360</b></a>
+    <a class="btn btn-gold" href="./" id="volverArriba">Volver a la tienda</a>
+  </div>
+</nav>
+
+<main class="gracias oscuro">
+  <div class="narrow">
+    <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 class="h-l">Gracias. <span class="grad-gold">Te llegará un correo con tu pedido.</span></h1>
+    <p class="lead">Ya tenemos tu compra. En ese correo tienes el número de pedido, lo que has comprado, las condiciones de compra y el formulario de devolución.</p>
+
+    <h2>Qué pasa ahora</h2>
+    <ol class="pasos">
+      <li><span class="n" aria-hidden="true">1</span><div><b>Te llega nuestro correo</b><span>Con tu pedido. Guárdalo: te sirve si necesitas escribirnos o devolver algo.</span></div></li>
+      <li><span class="n" aria-hidden="true">2</span><div><b>Lo preparamos</b><span>En 1 a 3 días hábiles. Si es un regalo, tu nota va dentro y el precio no aparece en el paquete.</span></div></li>
+      <li><span class="n" aria-hidden="true">3</span><div><b>Sale el paquete</b><span>Te escribimos por correo con el seguimiento del envío.</span></div></li>
+      <li><span class="n" aria-hidden="true">4</span><div><b>Si no le sirve</b><span>Tienes 14 días desde que lo recibe para devolverlo. Lo explicamos en <a href="../envios.html" data-legal>Envíos y devoluciones</a>.</span></div></li>
+    </ol>
+    <p class="nota-correo">¿No te llega el correo? Mira en «Correo no deseado» o «Promociones». Si no está, escríbenos y te lo mandamos otra vez.</p>
+
+    <h2>¿Dudas con tu pedido?</h2>
+    <div class="wa" style="margin-top:0">
+      <a href="https://wa.me/584241768331?text=Hola%2C%20acabo%20de%20comprar%20en%20la%20tienda%20y%20tengo%20una%20pregunta" target="_blank" rel="noopener"><span class="ico" data-icono="chat"></span><span><b>WhatsApp</b><small>+58 424 176 8331 · una persona te responde</small></span></a>
+      <a href="mailto:informacion@cuidalos360.com?subject=Mi%20pedido%20de%20la%20tienda"><span class="ico" data-icono="correo"></span><span><b>Correo</b><small>informacion@cuidalos360.com</small></span></a>
+    </div>
+
+    <div class="acciones">
+      <a class="btn btn-gold" href="./" id="volver">Volver a la tienda</a>
+      <a class="btn btn-glass solo-web" href="../">Ir a cuidalos360.com</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Copyright © 2026 CUIDALOS360. Todos los derechos reservados.</span>
+      <ul aria-label="Información legal y contacto">
+        <li><a href="../envios.html" data-legal>Envíos y devoluciones</a></li>
+        <li class="solo-web"><a href="../terminos.html">Términos</a></li>
+        <li class="solo-web"><a href="../privacidad.html">Privacidad</a></li>
+        <li><a href="mailto:informacion@cuidalos360.com">informacion@cuidalos360.com</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const CLAVE = 'cuidalos360-tienda-desde-app';
+  const qs = new URLSearchParams(location.search);
+  let app = qs.get('desde') === 'app';
+  try { if (app) sessionStorage.setItem(CLAVE, '1'); else app = sessionStorage.getItem(CLAVE) === '1'; } catch (_) { /* sin almacenamiento */ }
+  if (app) {
+    document.body.classList.add('desde-app');
+    document.getElementById('marca').removeAttribute('href');
+    ['volver', 'volverArriba'].forEach((id) => document.getElementById(id).setAttribute('href', './?desde=app'));
+    document.querySelectorAll('a[data-legal]').forEach((a) => a.setAttribute('href', '../envios.html?desde=app'));
+  }
+  const ICONOS = {
+    chat: '<path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/>',
+    correo: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/>',
+  };
+  document.querySelectorAll('[data-icono]').forEach((el) => {
+    el.innerHTML = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONOS[el.dataset.icono] || ''}</svg>`;
+  });
+  // Contador de visitas: sin cookies ni datos personales (ver /privacidad.html). Sólo en la web publicada.
+  if (location.protocol === 'https:') {
+    try { if (navigator.sendBeacon) navigator.sendBeacon('https://cuidalos360-bot.netlify.app/.netlify/functions/visita', JSON.stringify({ p: location.pathname, r: '' })); } catch (_) { /* nada */ }
+  }
+})();
+</script>
+</body>
+</html>
