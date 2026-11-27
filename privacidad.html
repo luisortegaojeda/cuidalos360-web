@@ -6,6 +6,7 @@
 <link rel="canonical" href="https://cuidalos360.com/privacidad.html">
 <link rel="icon" href="/img/favicon.png">
 <link rel="stylesheet" href="/articulos/estilo.css">
+<style>.pend{background:#fff3c4;color:#5c4600;border-radius:6px;padding:0 4px;font-weight:600}</style>
 </head><body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><img src="/img/logo.png" alt="Logo de CUIDALOS360">CUIDALOS<b>360</b></a>
@@ -14,10 +15,10 @@
 <main>
 <div class="narrow art-head">
   <h1>Política de privacidad</h1>
-  <p class="meta">Última actualización: 4 de noviembre de 2026</p>
+  <p class="meta">Última actualización: <span class="pend">⟦POR COMPLETAR: fecha de publicación⟧</span></p>
 </div>
 <article class="narrow prose" style="padding-bottom:90px">
-<p>Esta política cubre la web cuidalos360.com y la app CUIDALOS 360: la del iPhone, la de Android y la de la tablet de la persona mayor.</p>
+<p>Esta política cubre la web cuidalos360.com, su <a href="#tienda">tienda</a> y la app CUIDALOS 360: la del iPhone, la de Android y la de la tablet de la persona mayor.</p>
 
 <h2>Responsable del tratamiento</h2>
 <p>PESCA DE LA REINA SL (CUIDALOS360) · CIF B87594495 · C/ José Ortega y Gasset 63, 7º C, 28006 Madrid, España · <a href="mailto:informacion@cuidalos360.com">informacion@cuidalos360.com</a> · Tel. 914 389 925</p>
@@ -41,6 +42,45 @@
 <p>Esta web no usa cookies de publicidad ni de seguimiento. Los vídeos se muestran con el modo de privacidad mejorada de YouTube, que no guarda cookies hasta que reproduces un vídeo.</p>
 <h3>Contador de visitas</h3>
 <p>Contamos las visitas a cada página y la web desde la que llegas (por ejemplo, google.com), sin cookies y sin guardar tu dirección IP ni ningún otro dato personal. Solo lo usamos para saber cuántas personas visitan la web.</p>
+
+<h2 id="tienda">La tienda (compras sin cuenta)</h2>
+<p>Esto se aplica cuando compras en la <a href="/tienda/">tienda de cuidalos360.com</a>, también si la abres desde la app.</p>
+<h3>Qué datos tratamos</h3>
+<ul>
+<li><b>Los que escribes en la página de pago de Stripe:</b> tu nombre, tu correo, tu teléfono y la dirección de entrega. La tarjeta (o Apple Pay o Google Pay) la trata Stripe: nosotros no la vemos ni la guardamos.</li>
+<li><b>Tu pedido:</b> qué compras, la cantidad, el país y la zona o el estado de entrega, el importe, la fecha, el estado del envío y su número de seguimiento.</li>
+<li><b>Si es un regalo:</b> el nombre, la dirección y el teléfono de la persona que lo recibe, y la nota que escribes para ella.</li>
+<li><b>Para frenar abusos:</b> una huella cifrada e irreversible de la dirección IP desde la que se abre el pago (nunca la IP), durante poco más de una hora. <span class="pend">⟦POR COMPLETAR: confirmarlo cuando se despliegue el servidor de la tienda (hoy: HMAC-SHA256, ventana de 10 minutos y borrado 1 hora después)⟧</span></li>
+</ul>
+<h3>Para qué los usamos</h3>
+<ul>
+<li>Cobrar, preparar y enviar tu pedido, y avisarte por correo de la confirmación y del envío.</li>
+<li>Atender devoluciones, garantías y reclamaciones.</li>
+<li>Hacer las facturas y cumplir nuestras obligaciones contables y fiscales.</li>
+</ul>
+<p>Por comprar no te apuntamos a ninguna lista ni te enviamos publicidad.</p>
+<h3>Base legal</h3>
+<ul>
+<li><b>El contrato de compra</b> (art. 6.1.b del RGPD): sin estos datos no podemos cobrar ni enviar el pedido.</li>
+<li><b>Obligaciones legales</b> (art. 6.1.c): facturación y contabilidad.</li>
+<li><b>Interés legítimo</b> (art. 6.1.f) para los datos de quien recibe un regalo: entregarle el paquete que otra persona le envía.</li>
+</ul>
+<h3>Quién recibe los datos</h3>
+<ul>
+<li><b>Stripe</b>: el pago. EE. UU.</li>
+<li><b>La empresa de transporte</b>: el nombre, la dirección y el teléfono de entrega, para llevar el paquete. <span class="pend">⟦POR COMPLETAR: confirmar los transportistas (la tabla de envío dice hoy Correos en España y Zoom en Venezuela)⟧</span> Para entregar en Venezuela, esos datos se comunican al transportista en Venezuela porque es necesario para cumplir el contrato (art. 49.1.b del RGPD).</li>
+<li><b>Resend</b>: el envío de los correos del pedido. EE. UU.</li>
+<li><b>Google Cloud (Firebase)</b>: donde guardamos el pedido. EE. UU.</li>
+</ul>
+<h3>Si recibes un regalo</h3>
+<p>Tu nombre, tu dirección y tu teléfono nos los ha dado la persona que te hace el regalo, sólo para que te llegue. Los usamos para eso, los guardamos con el pedido el tiempo que explicamos abajo y puedes ejercer tus derechos escribiendo a <a href="mailto:informacion@cuidalos360.com">informacion@cuidalos360.com</a>.</p>
+<h3>Cuánto tiempo los guardamos</h3>
+<ul>
+<li><b>Los pedidos pagados y sus facturas:</b> 6 años, como exige el Código de Comercio (art. 30). Después se borran.</li>
+<li><b>Los pedidos que se empiezan y no se pagan:</b> se borran solos, como mucho 30 días después de que caduque el pago. <span class="pend">⟦POR COMPLETAR: confirmarlo cuando se despliegue el servidor (hoy: 7 días si no se llega a pagar, 30 días tras caducar la página de pago) y que la política de borrado automático (TTL) de Firestore esté activada⟧</span></li>
+</ul>
+<h3>Cookies</h3>
+<p>La tienda no usa cookies. Sólo recuerda, mientras tienes abierta la pestaña, si la abriste desde la app; se borra al cerrarla.</p>
 
 <h2>La app CUIDALOS 360</h2>
 <p>CUIDALOS 360 sirve para cuidar a una persona mayor entre varios: avisa a su familia y a quien la cuida cuando pide ayuda o se cae, organiza su medicación, sus citas y su alimentación, y la conecta con su equipo de cuidado.</p>
@@ -84,11 +124,11 @@
 <li><b>Daily</b>: videollamadas, sin grabación. EE. UU.</li>
 <li><b>ElevenLabs</b>: la voz de CLARA y de PILAR. EE. UU.</li>
 <li><b>OpenAI</b>: CLARA, la transcripción de voz, los menús y las recetas. EE. UU.</li>
-<li><b>Resend</b>: correos (invitaciones y avisos). EE. UU.</li>
+<li><b>Resend</b>: correos (invitaciones, avisos y confirmaciones de los pedidos de la tienda). EE. UU.</li>
 <li><b>Apple y Expo</b>: la entrega de notificaciones y llamadas en tu teléfono. EE. UU.</li>
 <li><b>Sentry</b>: informes de errores. Alemania (UE).</li>
 <li><b>Google Maps</b>: mapas y la posición del reloj.</li>
-<li><b>Stripe</b>: el pago de planes de profesionales (no en iPhone). EE. UU.</li>
+<li><b>Stripe</b>: el pago de planes de profesionales (no en iPhone) y de las compras de la tienda. EE. UU.</li>
 <li><b>Apple y Google Play</b>: el pago de las suscripciones compradas dentro de la app. Recibimos de la tienda el producto, el estado y las fechas de la suscripción, nunca tu tarjeta. EE. UU.</li>
 <li><b>EZVIZ y Amazon</b>: solo si conectas cámaras EZVIZ o usas la música de Amazon en la tablet; reciben lo necesario para que funcionen.</li>
 <li><b>Open-Meteo</b>: el tiempo de tu ciudad; solo recibe el nombre de la ciudad.</li>
@@ -111,7 +151,7 @@
 <li><b>Los datos de salud de la persona cuidada:</b> mientras siga atendida en CUIDALOS 360 y, después, 5 años.</li>
 <li><b>Los registros de emergencias</b> (llamadas y alertas): 5 años.</li>
 <li><b>Los informes de errores:</b> 90 días.</li>
-<li>Los registros clínicos, legales y de facturación se conservan el tiempo que exige la ley.</li>
+<li>Los registros clínicos, legales y de facturación se conservan el tiempo que exige la ley; los pedidos de la tienda y sus facturas, 6 años.</li>
 </ul>
 
 <h3>Eliminar tu cuenta</h3>
