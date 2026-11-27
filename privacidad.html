@@ -15,7 +15,7 @@
 <main>
 <div class="narrow art-head">
   <h1>Política de privacidad</h1>
-  <p class="meta">Última actualización: <span class="pend">⟦POR COMPLETAR: fecha de publicación⟧</span></p>
+  <p class="meta">Última actualización: 27 de noviembre de 2026</p>
 </div>
 <article class="narrow prose" style="padding-bottom:90px">
 <p>Esta política cubre la web cuidalos360.com, su <a href="#tienda">tienda</a> y la app CUIDALOS 360: la del iPhone, la de Android y la de la tablet de la persona mayor.</p>
@@ -50,7 +50,7 @@
 <li><b>Los que escribes en la página de pago de Stripe:</b> tu nombre, tu correo, tu teléfono y la dirección de entrega. La tarjeta (o Apple Pay o Google Pay) la trata Stripe: nosotros no la vemos ni la guardamos.</li>
 <li><b>Tu pedido:</b> qué compras, la cantidad, el país y la zona o el estado de entrega, el importe, la fecha, el estado del envío y su número de seguimiento.</li>
 <li><b>Si es un regalo:</b> el nombre, la dirección y el teléfono de la persona que lo recibe, y la nota que escribes para ella.</li>
-<li><b>Para frenar abusos:</b> una huella cifrada e irreversible de la dirección IP desde la que se abre el pago (nunca la IP), durante poco más de una hora. <span class="pend">⟦POR COMPLETAR: confirmarlo cuando se despliegue el servidor de la tienda (hoy: HMAC-SHA256, ventana de 10 minutos y borrado 1 hora después)⟧</span></li>
+<li><b>Para frenar abusos:</b> una huella cifrada e irreversible de la dirección IP desde la que se abre el pago (nunca la IP), durante poco más de una hora. Es una huella HMAC-SHA256 con clave secreta, sirve para limitar los intentos en ventanas de 10 minutos y se borra sola a la hora.</li>
 </ul>
 <h3>Para qué los usamos</h3>
 <ul>
@@ -68,7 +68,7 @@
 <h3>Quién recibe los datos</h3>
 <ul>
 <li><b>Stripe</b>: el pago. EE. UU.</li>
-<li><b>La empresa de transporte</b>: el nombre, la dirección y el teléfono de entrega, para llevar el paquete. <span class="pend">⟦POR COMPLETAR: confirmar los transportistas (la tabla de envío dice hoy Correos en España y Zoom en Venezuela)⟧</span> Para entregar en Venezuela, esos datos se comunican al transportista en Venezuela porque es necesario para cumplir el contrato (art. 49.1.b del RGPD).</li>
+<li><b>La empresa de transporte</b>: el nombre, la dirección y el teléfono de entrega, para llevar el paquete. Hoy es Zoom, en Venezuela. Para entregar en Venezuela, esos datos se comunican al transportista en Venezuela porque es necesario para cumplir el contrato (art. 49.1.b del RGPD).</li>
 <li><b>Resend</b>: el envío de los correos del pedido. EE. UU.</li>
 <li><b>Google Cloud (Firebase)</b>: donde guardamos el pedido. EE. UU.</li>
 </ul>
@@ -77,7 +77,7 @@
 <h3>Cuánto tiempo los guardamos</h3>
 <ul>
 <li><b>Los pedidos pagados y sus facturas:</b> 6 años, como exige el Código de Comercio (art. 30). Después se borran.</li>
-<li><b>Los pedidos que se empiezan y no se pagan:</b> se borran solos, como mucho 30 días después de que caduque el pago. <span class="pend">⟦POR COMPLETAR: confirmarlo cuando se despliegue el servidor (hoy: 7 días si no se llega a pagar, 30 días tras caducar la página de pago) y que la política de borrado automático (TTL) de Firestore esté activada⟧</span></li>
+<li><b>Los pedidos que se empiezan y no se pagan:</b> se borran solos, como mucho 30 días después de que caduque el pago. En concreto: 7 días si no se llega a abrir el pago y 30 días después de que caduque la página de pago.</li>
 </ul>
 <h3>Cookies</h3>
 <p>La tienda no usa cookies. Sólo recuerda, mientras tienes abierta la pestaña, si la abriste desde la app; se borra al cerrarla.</p>

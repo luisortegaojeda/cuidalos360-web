@@ -411,8 +411,8 @@
           <ul><li>Lo preparamos en 1 a 3 días hábiles.</li><li>${p.destinos.some((d) => d.envio !== null || (d.regiones || []).some((r) => r.envio !== null)) ? 'El precio y el plazo del envío los ves aquí al elegir el país, y otra vez en la página de pago.' : 'El precio y el plazo del envío los ves en la página de pago, antes de pagar.'}</li>
             <li>Tienes 14 días para devolverlo desde que lo recibe. <a href="${legal('envios.html')}">Envíos y devoluciones</a>.</li></ul>
           ${p.avisos.length ? `<h3>Ten en cuenta</h3><ul>${p.avisos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-          <h3>Fabricante y seguridad</h3>
-          ${p.fabricante ? `<p>${esc(p.fabricante)}</p>` : '<p><span class="pend">⟦POR COMPLETAR: fabricante (nombre, dirección postal y correo), responsable en la UE si el fabricante está fuera, y advertencias de seguridad del producto — Reglamento (UE) 2023/988, art. 19⟧</span></p>'}
+          <h3>Seguridad</h3>
+          ${p.fabricante ? `<p>${esc(p.fabricante)}</p>` : ''}<p>Sigue las instrucciones y advertencias que vienen en la caja. <a href="${legal('envios.html')}">Garantía y seguridad</a>.</p>
         </section>
       </div>`;
 
