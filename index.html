@@ -460,7 +460,7 @@ footer a:hover{text-decoration:underline}
       <li><a href="/profesionales.html">Profesionales</a></li>
       <li><a href="/articulos/">Artículos</a></li>
     </ul>
-    <a class="btn btn-gold" href="#contacto">Sé de los primeros</a>
+    <a class="btn btn-gold" href="#descargar">Descarga la app</a>
   </div>
 </nav>
 
@@ -473,20 +473,15 @@ footer a:hover{text-decoration:underline}
     <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
   <div class="wrap">
-    <p class="eyebrow rv">Llega el 1 de diciembre</p>
+    <p class="eyebrow rv">Ya disponible en iPhone y Android</p>
     <h1 class="h-xl rv d1">Cuida a tus padres.<br><span class="grad-gold">Aunque vivas lejos.</span></h1>
     <p class="lead rv d2">Un reloj que detecta caídas, una tablet con PILAR, su compañera con IA, y un equipo de cuidado conectado con toda la familia.</p>
-    <div class="hero-ctas rv d3">
-      <a class="btn btn-gold" href="#contacto">Únete a la lista de lanzamiento</a>
+    <div class="hero-ctas rv d3" id="descargar">
+      <a class="btn btn-gold" href="https://apps.apple.com/app/id6777581700" rel="noopener">Descargar en App Store</a>
+      <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.cuidalos360.app" rel="noopener">Descargar en Google Play</a>
       <button class="btn btn-ghost" data-yt="kvU_7dvdTeE" data-ratio="16/9">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.5v11l9-5.5z"/></svg>Ver el tráiler
       </button>
-    </div>
-    <div class="countdown rv d3" aria-label="Cuenta atrás para el lanzamiento">
-      <div><b id="cd-d">--</b><span>días</span></div>
-      <div><b id="cd-h">--</b><span>horas</span></div>
-      <div><b id="cd-m">--</b><span>min</span></div>
-      <div class="lbl">para el lanzamiento</div>
     </div>
   </div>
 </header>
@@ -827,7 +822,7 @@ footer a:hover{text-decoration:underline}
       </div>
     </div>
 
-    <p class="fine rv">Precios en dólares estadounidenses, disponibles desde el 1 de diciembre de 2026. La Prueba Total se puede usar una vez por cuenta.</p>
+    <p class="fine rv">Precios en dólares estadounidenses. La Prueba Total se puede usar una vez por cuenta.</p>
   </div>
 </section>
 
@@ -857,7 +852,7 @@ footer a:hover{text-decoration:underline}
       <details><summary>¿El reloj y la tablet están incluidos en el plan?</summary><p>No. El plan es la suscripción a la app y al servicio. El reloj cuesta US$98.99 (pago único) y es el que detecta las caídas y lanza el SOS. Para PILAR (plan Premium 360) puedes usar tu propia tablet. Recomendamos una Amazon Fire, porque así PILAR puede ponerle su música con Amazon Music; cualquier otra tablet Android también sirve, pero sin Amazon Music. Para vincularla, descargas la app, entras como «paciente» y escribes el código que genera el familiar desde su perfil. Si no tienes tablet, te la compramos, la configuramos con PILAR y se la enviamos a tu familiar en Venezuela por US$300 (pago único). Con el plan Gratis y el reloj ya tienes SOS, detección de caídas y alertas.</p></details>
       <details><summary>¿Me cobrarán al terminar la prueba de 30 días?</summary><p>No. La Prueba Total no pide tarjeta. Al terminar pasas automáticamente al plan Gratis, y solo pagas si eliges Plus o Premium 360.</p></details>
       <details><summary>¿Cuánto cobra CUIDALOS360 a los profesionales?</summary><p>0% de comisión. Cada profesional pone su tarifa y la familia le paga directamente. Los profesionales solo pagan su plan, desde US$0.99 al mes, con 60 días gratis.</p></details>
-      <details><summary>¿Cuándo puedo empezar?</summary><p>El lanzamiento es el 1 de diciembre de 2026. Escríbenos por WhatsApp y te avisamos de los primeros.</p></details>
+      <details><summary>¿Cuándo puedo empezar?</summary><p>Hoy mismo. Descarga la app en <a href="https://apps.apple.com/app/id6777581700" rel="noopener">App Store</a> o <a href="https://play.google.com/store/apps/details?id=com.cuidalos360.app" rel="noopener">Google Play</a> y empieza gratis. Si tienes dudas, escríbenos por WhatsApp.</p></details>
     </div>
   </div>
 </section>
@@ -866,7 +861,7 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <img class="logo-big rv" src="img/logo.png" alt="CUIDALOS360">
     <h2 class="h-xl rv d1">Cuidar juntos,<br><span class="grad-gold">aunque estemos lejos.</span></h2>
-    <p class="lead rv d2" style="max-width:600px;margin:22px auto 0">Apúntate a la lista de lanzamiento y te avisamos el 1 de diciembre.</p>
+    <p class="lead rv d2" style="max-width:600px;margin:22px auto 0">¿Prefieres que te expliquemos cómo empezar? Déjanos tus datos y te escribimos.</p>
     <form class="wl rv" name="lista-espera" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="https://cuidalos360-bot.netlify.app/" id="wl">
       <input type="hidden" name="form-name" value="lista-espera">
       <p class="hp"><label>Deja este campo vacío: <input name="bot-field" tabindex="-1" autocomplete="new-password" aria-hidden="true"></label></p>
@@ -916,7 +911,7 @@ footer a:hover{text-decoration:underline}
 // countdown
 (function(){
   const t=new Date('2026-12-01T00:00:00-04:00').getTime();
-  const d=document.getElementById('cd-d'),h=document.getElementById('cd-h'),m=document.getElementById('cd-m');
+  const d=document.getElementById('cd-d'),h=document.getElementById('cd-h'),m=document.getElementById('cd-m');if(!d||!h||!m)return;
   function tick(){let s=Math.max(0,(t-Date.now())/1000);d.textContent=Math.floor(s/86400);h.textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');m.textContent=String(Math.floor(s%3600/60)).padStart(2,'0');}
   tick();setInterval(tick,30000);
 })();
