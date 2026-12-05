@@ -531,12 +531,12 @@ footer a:hover{text-decoration:underline}
   <div class="wrap fall-grid">
     <div class="fall-visual">
       <div class="phone" id="phone">
-        <img class="on" src="img/caida_reloj.jpg" alt="La mano de Carmen en el suelo; su reloj muestra la alerta de caída">
-        <img src="img/reloj_llamando.jpg" alt="El reloj de Carmen enviando la alerta">
-        <img src="img/alerta_yoli.jpg" alt="Su familia recibe la alerta en el móvil">
-        <img src="img/alerta_mariela.jpg" alt="Mariela recibe la llamada en Miami">
-        <img src="img/tablet_familia.jpg" alt="La tablet de Carmen conecta a la familia por videollamada">
-        <div class="alert" id="alert"><img src="img/logo.png" alt=""><div><b>Caída detectada · Carmen</b><small>Ahora · Caracas · Avisando al equipo…</small></div></div>
+        <img loading="lazy" decoding="async" class="on" src="img/caida_reloj.jpg" alt="La mano de Carmen en el suelo; su reloj muestra la alerta de caída">
+        <img loading="lazy" decoding="async" src="img/reloj_llamando.jpg" alt="El reloj de Carmen enviando la alerta">
+        <img loading="lazy" decoding="async" src="img/alerta_yoli.jpg" alt="Su familia recibe la alerta en el móvil">
+        <img loading="lazy" decoding="async" src="img/alerta_mariela.jpg" alt="Mariela recibe la llamada en Miami">
+        <img loading="lazy" decoding="async" src="img/tablet_familia.jpg" alt="La tablet de Carmen conecta a la familia por videollamada">
+        <div class="alert" id="alert"><img loading="lazy" decoding="async" src="img/logo.png" alt=""><div><b>Caída detectada · Carmen</b><small>Ahora · Caracas · Avisando al equipo…</small></div></div>
       </div>
       <div class="fdots" id="fdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
       <div class="fcap" id="fcap" aria-live="polite"></div>
@@ -568,9 +568,9 @@ footer a:hover{text-decoration:underline}
       <div class="tablet-screen">
         <img src="img/pilar.jpg" alt="Carmen junto a la ventana por la tarde" loading="lazy">
         <div class="chat" id="chat">
-          <div class="bub p"><img src="img/pilar_avatar.png" alt="">¡Buenas tardes, Carmen! ¿Le pongo su música?</div>
+          <div class="bub p"><img loading="lazy" decoding="async" src="img/pilar_avatar.png" alt="">¡Buenas tardes, Carmen! ¿Le pongo su música?</div>
           <div class="bub u">Sí, mi niña. Y luego llama a Mariela.</div>
-          <div class="bub p"><img src="img/pilar_avatar.png" alt="">Claro. Llamando a Mariela… 💛</div>
+          <div class="bub p"><img loading="lazy" decoding="async" src="img/pilar_avatar.png" alt="">Claro. Llamando a Mariela… 💛</div>
         </div>
       </div>
     </div>
@@ -860,7 +860,7 @@ footer a:hover{text-decoration:underline}
 
 <section class="sec final" id="contacto">
   <div class="wrap">
-    <img class="logo-big rv" src="img/logo.png" alt="CUIDALOS360">
+    <img loading="lazy" decoding="async" class="logo-big rv" src="img/logo.png" alt="CUIDALOS360">
     <h2 class="h-xl rv d1">Cuidar juntos,<br><span class="grad-gold">aunque estemos lejos.</span></h2>
     <p class="lead rv d2" style="max-width:600px;margin:22px auto 0">¿Prefieres que te expliquemos cómo empezar? Déjanos tus datos y te escribimos.</p>
     <form class="wl rv" name="lista-espera" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="https://cuidalos360-bot.netlify.app/" id="wl">
@@ -904,7 +904,7 @@ footer a:hover{text-decoration:underline}
 
 <div class="modal" id="modal" aria-modal="true" role="dialog">
   <button class="x" aria-label="Cerrar">×</button>
-  <video id="mv" controls playsinline></video>
+  <video id="mv" controls playsinline preload="none"></video>
   <div class="ytbox" id="ytbox"></div>
 </div>
 
@@ -988,7 +988,7 @@ document.querySelectorAll('.eps-nav button').forEach(b=>b.onclick=()=>{const e=d
   document.querySelectorAll('[data-video],[data-yt]').forEach(el=>el.addEventListener('click',()=>{
     if(el.dataset.yt){v.style.display='none';yb.style.display='block';yb.style.aspectRatio=el.dataset.ratio||'16/9';
       yb.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+el.dataset.yt+'?autoplay=1&playsinline=1&rel=0" title="Vídeo de CUIDALOS360" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
-    else{yb.style.display='none';yb.innerHTML='';v.style.display='block';v.src=el.dataset.video;v.play().catch(()=>{});}
+    else{yb.style.display='none';yb.innerHTML='';v.style.display='block';const po=el.querySelector('img');if(po)v.poster=po.currentSrc||po.src;v.src=el.dataset.video;v.play().catch(()=>{});}
     m.classList.add('open');}));
   function close(){v.pause();v.removeAttribute('src');v.load();yb.innerHTML='';m.classList.remove('open');}
   m.addEventListener('click',e=>{if(e.target!==v&&!yb.contains(e.target))close()});
