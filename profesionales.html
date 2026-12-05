@@ -56,6 +56,7 @@ table.pr{width:100%;border-collapse:separate;border-spacing:0;margin-top:44px;ba
 .formbox button{margin-top:18px;width:100%;justify-content:center;border:0;cursor:pointer;font-family:inherit}
 .formbox .msg{margin-top:14px;font-size:15px}
 .formbox .msg.good{color:#30d158}.formbox .msg.bad{color:#ff6961}
+.formbox .msg a{color:inherit;text-decoration:underline;font-weight:600}
 .hp{position:absolute;left:-9999px}
 @media (max-width:860px){.ben{grid-template-columns:1fr}.pr{font-size:15px}.pr th,.pr td{padding:14px 12px}}
 @media (max-width:600px){
@@ -161,8 +162,8 @@ table.pr{width:100%;border-collapse:separate;border-spacing:0;margin-top:44px;ba
   const f=document.getElementById('pf'),msg=document.getElementById('pfmsg');
   f.addEventListener('submit',async e=>{
     e.preventDefault();const b=f.querySelector('button');b.disabled=true;msg.className='msg';msg.textContent='Enviando…';
-    try{await fetch('https://cuidalos360-bot.netlify.app/',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});f.querySelectorAll('.grid,.ok,button').forEach(x=>x.style.display='none');msg.className='msg good';msg.textContent='¡Recibido! Te escribiremos por WhatsApp para completar tu perfil. Gracias 💛';}
-    catch(_){b.disabled=false;msg.className='msg bad';msg.textContent='No se pudo enviar. Inténtalo de nuevo o escríbenos por WhatsApp.';}
+    try{await fetch('https://cuidalos360-bot.netlify.app/',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});f.querySelectorAll('.grid,.ok,button').forEach(x=>x.style.display='none');msg.className='msg good';msg.innerHTML='¡Recibido! Te escribiremos por WhatsApp para completar tu perfil. Gracias 💛 Si en 24 horas no sabes de nosotros, puede que el envío haya fallado: escríbenos por <a href="https://wa.me/584241768331?text=Hola%2C%20soy%20profesional%20y%20dej%C3%A9%20mis%20datos%20en%20la%20web" target="_blank" rel="noopener">WhatsApp</a>.';}
+    catch(_){b.disabled=false;msg.className='msg bad';msg.innerHTML='No se pudo enviar. Inténtalo de nuevo o escríbenos por <a href="https://wa.me/584241768331?text=Hola%2C%20soy%20profesional%20y%20dej%C3%A9%20mis%20datos%20en%20la%20web" target="_blank" rel="noopener">WhatsApp</a>.';}
   });
 })();
 </script>

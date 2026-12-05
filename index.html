@@ -415,6 +415,7 @@ a.dev{transition:background .25s}a.dev:hover{background:#111}
 .wl button{margin-top:18px;width:100%;justify-content:center}
 .wl .msg{margin-top:14px;font-size:15px;min-height:1px}
 .wl .msg.good{color:var(--green)}.wl .msg.bad{color:#ff6961}
+.wl .msg a{color:inherit;text-decoration:underline;font-weight:600}
 .wl .hp{position:absolute;left:-9999px}
 .or{color:#86868b;font-size:14px;margin-top:34px}
 @media (max-width:560px){.wl{padding:22px}.wl .grid{grid-template-columns:1fr}}
@@ -969,13 +970,15 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 document.querySelectorAll('.eps-nav button').forEach(b=>b.onclick=()=>{const e=document.getElementById('eps');e.scrollBy({left:+b.dataset.dir*e.clientWidth*.8,behavior:'smooth'})});
 
 
-// waitlist form (Netlify Forms via fetch, falls back to normal POST)
+// formulario «Empieza hoy» (Netlify Forms vía fetch; sin JS hace un POST normal).
+// El servidor de formularios no manda cabeceras CORS (comprobado 5-dic-2026), así que no-cors:
+// no podemos saber si llegó; por eso el mensaje de confirmación da la salida a WhatsApp.
 (function(){
   const f=document.getElementById('wl'),msg=document.getElementById('wlmsg');if(!f)return;
   f.addEventListener('submit',async e=>{
     e.preventDefault();const b=f.querySelector('button');b.disabled=true;msg.className='msg';msg.textContent='Enviando…';
-    try{await fetch('https://cuidalos360-bot.netlify.app/',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});f.querySelectorAll('.grid,.ok,button').forEach(x=>x.style.display='none');msg.className='msg good';msg.textContent='¡Listo! Te escribiremos muy pronto para ayudarte a empezar. Gracias por confiar en CUIDALOS360 💛';}
-    catch(_){b.disabled=false;msg.className='msg bad';msg.textContent='No se pudo enviar. Inténtalo de nuevo o escríbenos por WhatsApp.';}
+    try{await fetch('https://cuidalos360-bot.netlify.app/',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});f.querySelectorAll('.grid,.ok,button').forEach(x=>x.style.display='none');msg.className='msg good';msg.innerHTML='¡Listo! Te escribiremos muy pronto para ayudarte a empezar. Gracias por confiar en CUIDALOS360 💛 Si en 24 horas no sabes de nosotros, puede que el envío haya fallado: escríbenos por <a href="https://wa.me/584241768331?text=Hola%2C%20dej%C3%A9%20mis%20datos%20en%20la%20web%20y%20quiero%20empezar%20con%20CUIDALOS360" target="_blank" rel="noopener">WhatsApp</a>.';}
+    catch(_){b.disabled=false;msg.className='msg bad';msg.innerHTML='No se pudo enviar. Inténtalo de nuevo o escríbenos por <a href="https://wa.me/584241768331?text=Hola%2C%20dej%C3%A9%20mis%20datos%20en%20la%20web%20y%20quiero%20empezar%20con%20CUIDALOS360" target="_blank" rel="noopener">WhatsApp</a>.';}
   });
 })();
 
