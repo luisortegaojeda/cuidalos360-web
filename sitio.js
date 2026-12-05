@@ -64,8 +64,8 @@
   // PostHog: APAGADO mientras POSTHOG_KEY esté vacía. Para activarlo, pega aquí la clave pública
   // del proyecto (phc_…) y, si el proyecto está en la UE, cambia el host a https://eu.i.posthog.com.
   // Sin cookies ni localStorage (persistence: "memory"), sin grabaciones y sin autocaptura de textos.
-  const POSTHOG_KEY = "";
-  const POSTHOG_HOST = "https://us.i.posthog.com";
+  const POSTHOG_KEY = "phc_vBi5TCKkoavR8MkgCZEqvCJ9MGZyEzkRdmWJPEueDKCL"; // proyecto UE 384710 (pública, sólo escritura)
+  const POSTHOG_HOST = "https://eu.i.posthog.com";
   const cola = [];
   let ph = null;
   function arrancarPostHog() {
