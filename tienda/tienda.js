@@ -704,12 +704,9 @@
   }
 
   function extras() {
-    // Contador de visitas de la web (sin cookies ni datos personales, ver /privacidad.html) y chat de Mary.
+    // Chat de Mary. El contador de visitas (con los UTM) lo manda /sitio.js.
     // No en DEMO ni en local; el chat de Mary tampoco desde la app (habla de planes).
     if (DEMO || location.protocol !== 'https:') return;
-    try {
-      if (navigator.sendBeacon) navigator.sendBeacon('https://cuidalos360-bot.netlify.app/.netlify/functions/visita', JSON.stringify({ p: location.pathname, r: document.referrer ? new URL(document.referrer).hostname : '' }));
-    } catch (_) { /* nada */ }
     if (!desdeApp) {
       const s = document.createElement('script');
       s.src = '/mary-chat.js'; s.defer = true;

@@ -86,10 +86,7 @@
   document.querySelectorAll('[data-icono]').forEach((el) => {
     el.innerHTML = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONOS[el.dataset.icono] || ''}</svg>`;
   });
-  // Contador de visitas: sin cookies ni datos personales (ver /privacidad.html). Sólo en la web publicada.
-  if (location.protocol === 'https:') {
-    try { if (navigator.sendBeacon) navigator.sendBeacon('https://cuidalos360-bot.netlify.app/.netlify/functions/visita', JSON.stringify({ p: location.pathname, r: '' })); } catch (_) { /* nada */ }
-  }
+  // El contador de visitas (sin cookies, con los UTM) lo manda /sitio.js.
 })();
 </script>
 <script src="/sitio.js" defer></script>
