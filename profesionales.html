@@ -73,6 +73,18 @@ table.pr{width:100%;border-collapse:separate;border-spacing:0;margin-top:44px;ba
   table.pr td b{font-size:17px}
 }
 @media (max-width:560px){.formbox{padding:22px}.formbox .grid{grid-template-columns:1fr}}
+.start{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.scard{background:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column}
+.scard.dark{background:#000;color:#f5f5f7}
+.scard h3{font-size:24px;letter-spacing:-.015em}
+.scard ol{margin:18px 0 26px;padding-left:22px;font-size:17px;line-height:1.45;color:var(--ink-2)}
+.scard.dark ol{color:#c7c7cc}
+.scard li{margin-top:10px}
+.scard .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px}
+.phero .btn-line{background:transparent;color:#f5f5f7;border:1px solid #8e8e93;margin-left:12px}
+#empezar{scroll-margin-top:40px}
+@media (max-width:860px){.start{grid-template-columns:1fr}}
+@media (max-width:480px){.phero .btn-line{margin-left:0;margin-top:12px}.scard{padding:24px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Trabaja con CUIDALOS360","url":"https://cuidalos360.com/profesionales.html","inLanguage":"es","publisher":{"@type":"Organization","name":"CUIDALOS360","url":"https://cuidalos360.com/"}}</script>
 </head>
@@ -90,7 +102,7 @@ table.pr{width:100%;border-collapse:separate;border-spacing:0;margin-top:44px;ba
     <p class="eyebrow">Para profesionales</p>
     <h1>Tu trabajo vale. <span>Que se vea.</span></h1>
     <p class="l">Cuidadoras, enfermeras, médicos, técnicos y choferes: llega a familias de dentro y fuera del país que buscan a alguien de confianza para cuidar a sus mayores.</p>
-    <a class="btn btn-gold" href="#alta">Quiero darme de alta</a>
+    <a class="btn btn-gold" href="#alta">Quiero darme de alta</a><a class="btn btn-line" href="#empezar">Soy médico: cómo empezar</a>
   </div>
 </section>
 
@@ -106,6 +118,35 @@ table.pr{width:100%;border-collapse:separate;border-spacing:0;margin-top:44px;ba
       <div><i>📹</i><h3>Equipo conectado</h3><p>Videollamada con el médico desde la casa del paciente: menos traslados.</p></div>
       <div><i>🎁</i><h3>60 días gratis</h3><p>Pruébalo sin pagar nada durante dos meses.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="sec gray" id="empezar" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="center"><h2 class="h2">Cómo empezar si eres médico</h2><p class="sub">Creas tu cuenta en el teléfono y, con esa misma cuenta, trabajas también en tu PC.</p></div>
+    <div class="start">
+      <div class="scard">
+        <h3>1. Crea tu cuenta en el teléfono</h3>
+        <ol>
+          <li>Descarga la app CUIDALOS360.</li>
+          <li>Elige <b>«Soy personal de salud»</b> y crea tu cuenta.</li>
+          <li>Completa tu verificación profesional con tus documentos.</li>
+          <li>Espera la aprobación. En la app ves el estado de tu solicitud.</li>
+        </ol>
+        <p class="acts"><a class="btn btn-gold" href="https://apps.apple.com/app/id6777581700" rel="noopener">App Store</a><a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.cuidalos360.app" rel="noopener">Google Play</a></p>
+      </div>
+      <div class="scard dark">
+        <h3>2. Entra desde tu PC</h3>
+        <ol>
+          <li>No tienes que descargar nada: se abre en el navegador.</li>
+          <li>Pulsa <b>«Entrar desde mi PC»</b>.</li>
+          <li>Escribe el mismo correo y la misma contraseña de la app.</li>
+          <li>Ahí tienes tus pacientes, agenda, comunicaciones y finanzas.</li>
+        </ol>
+        <p class="acts"><a class="btn btn-gold" href="https://cuidalos360-medico.web.app/medico-web" target="_blank" rel="noopener">Entrar desde mi PC</a></p>
+      </div>
+    </div>
+    <p class="note">¿Necesitas ayuda? <a href="#alta">Déjanos tus datos</a> o escríbenos por <a href="https://wa.me/584241768331?text=Hola%2C%20soy%20m%C3%A9dico%20y%20necesito%20ayuda%20para%20empezar%20en%20CUIDALOS360" target="_blank" rel="noopener">WhatsApp</a>.</p>
   </div>
 </section>
 
